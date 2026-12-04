@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: scrape-vail
+  group: data-push
   cancel-in-progress: false
 
 permissions:
