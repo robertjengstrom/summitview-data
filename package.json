@@ -1,0 +1,7 @@
+{
+  "name": "summitview-data",
+  "private": true,
+  "type": "module",
+  "scripts": { "scrape": "node scrape-vail.mjs" },
+  "dependencies": { "playwright": "1.49.1" }
+}
