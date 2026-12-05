@@ -37,6 +37,28 @@ for (const [key, url] of Object.entries(RESORTS)) {
     await page.close();
   }
 }
+// Snow reports (new snow, base, season total) live on a separate page as FR.snowReportData.
+// They change a few times a day, so one visit per hour is plenty.
+const SNOW = {
+  breckenridge: 'https://www.breckenridge.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  keystone: 'https://www.keystoneresort.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+};
+if (new Date().getUTCMinutes() < 10 || process.env.FORCE_SNOW) {
+  for (const [key, url] of Object.entries(SNOW)) {
+    const page = await context.newPage();
+    try {
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+      await page.waitForFunction(() => window.FR && window.FR.snowReportData, null, { timeout: 45_000 });
+      const snow = await page.evaluate(() => JSON.parse(JSON.stringify(window.FR.snowReportData)));
+      await writeFile(`vail/${key}-snow.json`, JSON.stringify({ resort: key, url, scrapedAt: new Date().toISOString(), snow }) + '\n');
+      console.log(`${key} snow: 24h ${snow.TwentyFourHourSnowfall?.Inches}" base ${snow.BaseDepth?.Inches}"`);
+    } catch (err) {
+      console.error(`${key} snow: failed: ${err.message}`);
+    } finally {
+      await page.close();
+    }
+  }
+}
 await browser.close();
 // Exit non-zero only if everything failed, so one resort's hiccup doesn't hide the other's update.
 process.exit(failures === Object.keys(RESORTS).length ? 1 : 0);
