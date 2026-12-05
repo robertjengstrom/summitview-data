@@ -38,12 +38,12 @@ for (const [key, url] of Object.entries(RESORTS)) {
   }
 }
 // Snow reports (new snow, base, season total) live on a separate page as FR.snowReportData.
-// They change a few times a day, so one visit per hour is plenty.
+// They change a few times a day; the workflow sets FORCE_SNOW about once an hour.
 const SNOW = {
   breckenridge: 'https://www.breckenridge.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
   keystone: 'https://www.keystoneresort.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
 };
-if (new Date().getUTCMinutes() < 10 || process.env.FORCE_SNOW) {
+if (process.env.FORCE_SNOW) {
   for (const [key, url] of Object.entries(SNOW)) {
     const page = await context.newPage();
     try {
