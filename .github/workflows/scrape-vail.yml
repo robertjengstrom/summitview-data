@@ -1,4 +1,4 @@
-name: Scrape Vail lift & run status
+name: Scrape Vail Resorts and Winter Park lift & run status
 
 # GitHub's cron is unreliable for small repos (runs can be hours late or skipped),
 # so each run keeps scraping every 10 minutes in a loop for up to ~5.5 hours.
@@ -42,10 +42,11 @@ jobs:
             if [ "$hour" -ge 1 ] && [ "$hour" -lt 13 ]; then echo "night, stopping"; break; fi
             started=$(date +%s)
             if [ $(( i % 6 )) -eq 0 ]; then export FORCE_SNOW=1; else export FORCE_SNOW=; fi
-            node scrape-vail.mjs || echo "scrape failed, will retry"
-            git add vail
+            node scrape-vail.mjs || echo "Vail scrape failed, will retry"
+            node scrape-winterpark.mjs || echo "Winter Park scrape failed, will retry"
+            git add vail winterpark
             if ! git diff --cached --quiet; then
-              git commit -qm "Vail status $(date -u +%Y-%m-%dT%H:%MZ)"
+              git commit -qm "Lift status $(date -u +%Y-%m-%dT%H:%MZ)"
               for attempt in 1 2 3; do
                 git pull --rebase --quiet && git push --quiet && break
                 sleep 5

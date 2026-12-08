@@ -2,13 +2,15 @@
 // and saves the page's own FR.TerrainStatusFeed JSON. SummitView reads these
 // files because Vail's bot protection blocks plain server-side requests.
 //
-// Polite by design: 2 pages, every 10 minutes, during daytime hours only.
+// Polite by design: 4 pages, every 10 minutes, during daytime hours only.
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const RESORTS = {
   breckenridge: 'https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx',
   keystone: 'https://www.keystoneresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx',
+  vail: 'https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx',
+  beavercreek: 'https://www.beavercreek.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx',
 };
 
 const browser = await chromium.launch();
@@ -42,6 +44,8 @@ for (const [key, url] of Object.entries(RESORTS)) {
 const SNOW = {
   breckenridge: 'https://www.breckenridge.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
   keystone: 'https://www.keystoneresort.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  vail: 'https://www.vail.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
+  beavercreek: 'https://www.beavercreek.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx',
 };
 if (process.env.FORCE_SNOW) {
   for (const [key, url] of Object.entries(SNOW)) {
