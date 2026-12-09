@@ -78,26 +78,37 @@ function shrink(elements) {
   return { runs, lifts };
 }
 
-await mkdir('skimap', { recursive: true });
-let failed = 0;
-for (const area of AREAS) {
-  try {
-    let { ep, json } = await overpass(query(area, true));
-    let data = shrink(json.elements ?? []);
-    if (data.lifts.length === 0) {
-      ({ ep, json } = await overpass(query(area, false)));
-      data = shrink(json.elements ?? []);
-    }
-    if (data.lifts.length === 0) throw new Error('no lifts found');
-    await writeFile(
-      `skimap/${area.slug}.json`,
-      JSON.stringify({ slug: area.slug, source: ep, fetchedAt: new Date().toISOString(), license: 'ODbL, © OpenStreetMap contributors', ...data }) + '\n'
-    );
-    console.log(`${area.slug}: ${data.lifts.length} lifts, ${data.runs.length} runs`);
-  } catch (err) {
-    failed++;
-    console.error(`${area.slug} failed: ${err.message}`);
+async function fetchArea(area) {
+  let { ep, json } = await overpass(query(area, true));
+  let data = shrink(json.elements ?? []);
+  if (data.lifts.length === 0) {
+    ({ ep, json } = await overpass(query(area, false)));
+    data = shrink(json.elements ?? []);
   }
-  await new Promise((r) => setTimeout(r, 5000)); // be gentle with the public Overpass servers
+  if (data.lifts.length === 0) throw new Error('no lifts found');
+  await writeFile(
+    `skimap/${area.slug}.json`,
+    JSON.stringify({ slug: area.slug, source: ep, fetchedAt: new Date().toISOString(), license: 'ODbL, © OpenStreetMap contributors', ...data }) + '\n'
+  );
+  console.log(`${area.slug}: ${data.lifts.length} lifts, ${data.runs.length} runs`);
 }
-process.exit(failed === AREAS.length ? 1 : 0);
+
+await mkdir('skimap', { recursive: true });
+// The public Overpass servers are often busy: a second pass retries what failed.
+let todo = AREAS;
+for (let pass = 1; pass <= 2 && todo.length; pass++) {
+  const failed = [];
+  for (const area of todo) {
+    try {
+      await fetchArea(area);
+    } catch (err) {
+      failed.push(area);
+      console.error(`${area.slug} failed (pass ${pass}): ${err.message}`);
+    }
+    await new Promise((r) => setTimeout(r, 5000)); // be gentle with the public Overpass servers
+  }
+  todo = failed;
+  if (todo.length && pass === 1) await new Promise((r) => setTimeout(r, 60_000));
+}
+// Keep last week's file for an area that failed; fail the run only if nothing worked.
+process.exit(todo.length === AREAS.length ? 1 : 0);
