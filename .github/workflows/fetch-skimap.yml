@@ -1,0 +1,34 @@
+name: Fetch ski area maps from OpenStreetMap
+
+on:
+  schedule:
+    - cron: '41 9 * * 1' # weekly, Monday 2:41am Mountain
+  workflow_dispatch:
+
+concurrency:
+  group: data-push
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node fetch-skimap.mjs
+      - run: node record-lift-days.mjs
+      - name: Commit
+        run: |
+          git config user.name "summitview-bot"
+          git config user.email "summitview-bot@users.noreply.github.com"
+          git add skimap history
+          git diff --cached --quiet && exit 0
+          git commit -m "Ski area maps from OpenStreetMap $(date -u +%Y-%m-%d)"
+          git pull --rebase --quiet
+          git push
