@@ -45,6 +45,7 @@ async function overpass(q) {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'summitview-data (github.com/robertjengstrom/summitview-data)' },
         body: 'data=' + encodeURIComponent(q),
+        signal: AbortSignal.timeout(100_000),
       });
       const text = await res.text();
       if (!res.ok || !text.startsWith('{')) throw new Error(`HTTP ${res.status}`);
