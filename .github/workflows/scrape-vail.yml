@@ -44,7 +44,8 @@ jobs:
             if [ $(( i % 6 )) -eq 0 ]; then export FORCE_SNOW=1; else export FORCE_SNOW=; fi
             node scrape-vail.mjs || echo "Vail scrape failed, will retry"
             node scrape-winterpark.mjs || echo "Winter Park scrape failed, will retry"
-            git add vail winterpark
+            node record-lift-days.mjs || echo "Lift history update failed, will retry"
+            git add vail winterpark history
             if ! git diff --cached --quiet; then
               git commit -qm "Lift status $(date -u +%Y-%m-%dT%H:%MZ)"
               for attempt in 1 2 3; do
