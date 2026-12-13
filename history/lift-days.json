@@ -35,7 +35,7 @@
     "liftsTotal": 35,
     "trailsTotal": 226,
     "source": "breckenridge.com (via our scraper)",
-    "lastCheckedAt": "2026-12-13T00:06:43.004Z"
+    "lastCheckedAt": "2026-12-13T00:16:35.251Z"
    }
   ],
   "keystone": [
@@ -73,7 +73,7 @@
     "liftsTotal": 21,
     "trailsTotal": 144,
     "source": "keystoneresort.com (via our scraper)",
-    "lastCheckedAt": "2026-12-13T00:06:43.004Z"
+    "lastCheckedAt": "2026-12-13T00:16:35.251Z"
    }
   ],
   "copper-mountain": [
@@ -111,7 +111,7 @@
     "liftsTotal": 23,
     "trailsTotal": 166,
     "source": "Copper lift-trail API",
-    "lastCheckedAt": "2026-12-13T00:06:43.004Z"
+    "lastCheckedAt": "2026-12-13T00:16:35.251Z"
    }
   ],
   "arapahoe-basin": [
@@ -178,7 +178,7 @@
     "liftsTotal": 10,
     "trailsTotal": 94,
     "source": "skiloveland.com",
-    "lastCheckedAt": "2026-12-13T00:06:43.004Z"
+    "lastCheckedAt": "2026-12-13T00:16:35.251Z"
    }
   ],
   "vail": [
@@ -216,7 +216,7 @@
     "liftsTotal": 34,
     "trailsTotal": 277,
     "source": "vail.com (via our scraper)",
-    "lastCheckedAt": "2026-12-13T00:06:43.004Z"
+    "lastCheckedAt": "2026-12-13T00:16:35.251Z"
    }
   ],
   "beaver-creek": [
@@ -254,7 +254,7 @@
     "liftsTotal": 25,
     "trailsTotal": 182,
     "source": "beavercreek.com (via our scraper)",
-    "lastCheckedAt": "2026-12-13T00:06:43.004Z"
+    "lastCheckedAt": "2026-12-13T00:16:35.251Z"
    }
   ],
   "winter-park": [
@@ -292,7 +292,7 @@
     "liftsTotal": 24,
     "trailsTotal": 171,
     "source": "winterparkresort.com (via our scraper)",
-    "lastCheckedAt": "2026-12-13T00:06:43.004Z"
+    "lastCheckedAt": "2026-12-13T00:16:35.251Z"
    }
   ],
   "eldora": [
@@ -330,7 +330,7 @@
     "liftsTotal": 10,
     "trailsTotal": 63,
     "source": "Eldora lift-trail API",
-    "lastCheckedAt": "2026-12-13T00:06:43.004Z"
+    "lastCheckedAt": "2026-12-13T00:16:35.251Z"
    }
   ],
   "steamboat": [
@@ -397,10 +397,10 @@
     "liftsTotal": 9,
     "trailsTotal": 80,
     "source": "skimonarch.com",
-    "lastCheckedAt": "2026-12-13T00:06:43.004Z"
+    "lastCheckedAt": "2026-12-13T00:16:35.251Z"
    }
   ]
  },
- "updatedAt": "2026-12-13T00:06:43.004Z",
+ "updatedAt": "2026-12-13T00:16:35.251Z",
  "about": "Most lifts/runs open at any check during each Mountain-time day, from summitview.app/api/lifts (checked about every 10 minutes, 6am-6pm)."
 }
