@@ -2,15 +2,6 @@
  "resorts": {
   "breckenridge": [
    {
-    "date": "2026-12-11",
-    "liftsOpenMax": 21,
-    "trailsOpenMax": 14,
-    "liftsTotal": 35,
-    "trailsTotal": 226,
-    "source": "breckenridge.com (via our scraper)",
-    "lastCheckedAt": "2026-12-12T00:26:34.573Z"
-   },
-   {
     "date": "2026-12-12",
     "liftsOpenMax": 22,
     "trailsOpenMax": 18,
@@ -63,18 +54,18 @@
     "trailsTotal": 226,
     "source": "breckenridge.com (via our scraper)",
     "lastCheckedAt": "2026-12-18T00:58:44.948Z"
+   },
+   {
+    "date": "2026-12-18",
+    "liftsOpenMax": 0,
+    "trailsOpenMax": 38,
+    "liftsTotal": 35,
+    "trailsTotal": 226,
+    "source": "breckenridge.com (our last scrape)",
+    "lastCheckedAt": "2026-12-18T13:16:33.833Z"
    }
   ],
   "keystone": [
-   {
-    "date": "2026-12-11",
-    "liftsOpenMax": 14,
-    "trailsOpenMax": 25,
-    "liftsTotal": 21,
-    "trailsTotal": 144,
-    "source": "keystoneresort.com (via our scraper)",
-    "lastCheckedAt": "2026-12-12T00:26:34.573Z"
-   },
    {
     "date": "2026-12-12",
     "liftsOpenMax": 16,
@@ -128,6 +119,15 @@
     "trailsTotal": 144,
     "source": "keystoneresort.com (via our scraper)",
     "lastCheckedAt": "2026-12-18T00:58:44.948Z"
+   },
+   {
+    "date": "2026-12-18",
+    "liftsOpenMax": 0,
+    "trailsOpenMax": 36,
+    "liftsTotal": 21,
+    "trailsTotal": 144,
+    "source": "keystoneresort.com (our last scrape)",
+    "lastCheckedAt": "2026-12-18T13:16:33.833Z"
    }
   ],
   "copper-mountain": [
@@ -192,7 +192,7 @@
     "liftsTotal": 23,
     "trailsTotal": 166,
     "source": "Copper lift-trail API",
-    "lastCheckedAt": "2026-12-18T13:06:40.393Z"
+    "lastCheckedAt": "2026-12-18T13:16:33.833Z"
    }
   ],
   "arapahoe-basin": [
@@ -286,7 +286,7 @@
     "liftsTotal": 10,
     "trailsTotal": 94,
     "source": "skiloveland.com",
-    "lastCheckedAt": "2026-12-18T13:06:40.393Z"
+    "lastCheckedAt": "2026-12-18T13:16:33.833Z"
    }
   ],
   "vail": [
@@ -356,15 +356,6 @@
   ],
   "beaver-creek": [
    {
-    "date": "2026-12-11",
-    "liftsOpenMax": 7,
-    "trailsOpenMax": 16,
-    "liftsTotal": 25,
-    "trailsTotal": 182,
-    "source": "beavercreek.com (via our scraper)",
-    "lastCheckedAt": "2026-12-12T00:26:34.573Z"
-   },
-   {
     "date": "2026-12-12",
     "liftsOpenMax": 8,
     "trailsOpenMax": 24,
@@ -417,6 +408,15 @@
     "trailsTotal": 182,
     "source": "beavercreek.com (via our scraper)",
     "lastCheckedAt": "2026-12-18T00:58:44.948Z"
+   },
+   {
+    "date": "2026-12-18",
+    "liftsOpenMax": 0,
+    "trailsOpenMax": 34,
+    "liftsTotal": 25,
+    "trailsTotal": 182,
+    "source": "beavercreek.com (our last scrape)",
+    "lastCheckedAt": "2026-12-18T13:16:33.833Z"
    }
   ],
   "winter-park": [
@@ -546,7 +546,7 @@
     "liftsTotal": 10,
     "trailsTotal": 63,
     "source": "Eldora lift-trail API",
-    "lastCheckedAt": "2026-12-18T13:06:40.393Z"
+    "lastCheckedAt": "2026-12-18T13:16:33.833Z"
    }
   ],
   "steamboat": [
@@ -640,10 +640,10 @@
     "liftsTotal": 9,
     "trailsTotal": 80,
     "source": "skimonarch.com",
-    "lastCheckedAt": "2026-12-18T13:06:40.393Z"
+    "lastCheckedAt": "2026-12-18T13:16:33.833Z"
    }
   ]
  },
- "updatedAt": "2026-12-18T13:06:40.393Z",
+ "updatedAt": "2026-12-18T13:16:33.833Z",
  "about": "Most lifts/runs open at any check during each Mountain-time day, from summitview.app/api/lifts (checked about every 10 minutes, 6am-6pm)."
 }
