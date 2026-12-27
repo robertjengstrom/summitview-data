@@ -132,15 +132,6 @@
   ],
   "copper-mountain": [
    {
-    "date": "2026-12-20",
-    "liftsOpenMax": 16,
-    "trailsOpenMax": 64,
-    "liftsTotal": 24,
-    "trailsTotal": 166,
-    "source": "Copper lift-trail API",
-    "lastCheckedAt": "2026-12-21T00:55:41.752Z"
-   },
-   {
     "date": "2026-12-21",
     "liftsOpenMax": 16,
     "trailsOpenMax": 63,
@@ -193,6 +184,15 @@
     "trailsTotal": 166,
     "source": "Copper lift-trail API",
     "lastCheckedAt": "2026-12-27T00:50:17.123Z"
+   },
+   {
+    "date": "2026-12-27",
+    "liftsOpenMax": 23,
+    "trailsOpenMax": 121,
+    "liftsTotal": 24,
+    "trailsTotal": 166,
+    "source": "Copper lift-trail API",
+    "lastCheckedAt": "2026-12-27T13:06:14.029Z"
    }
   ],
   "arapahoe-basin": [
@@ -225,15 +225,6 @@
    }
   ],
   "loveland": [
-   {
-    "date": "2026-12-20",
-    "liftsOpenMax": 5,
-    "trailsOpenMax": 14,
-    "liftsTotal": 10,
-    "trailsTotal": 94,
-    "source": "skiloveland.com",
-    "lastCheckedAt": "2026-12-21T00:55:41.752Z"
-   },
    {
     "date": "2026-12-21",
     "liftsOpenMax": 5,
@@ -287,6 +278,15 @@
     "trailsTotal": 94,
     "source": "skiloveland.com (not today’s report)",
     "lastCheckedAt": "2026-12-27T00:50:17.123Z"
+   },
+   {
+    "date": "2026-12-27",
+    "liftsOpenMax": 6,
+    "trailsOpenMax": 19,
+    "liftsTotal": 10,
+    "trailsTotal": 94,
+    "source": "skiloveland.com (not today’s report)",
+    "lastCheckedAt": "2026-12-27T13:06:14.029Z"
    }
   ],
   "vail": [
@@ -486,15 +486,6 @@
   ],
   "eldora": [
    {
-    "date": "2026-12-20",
-    "liftsOpenMax": 8,
-    "trailsOpenMax": 16,
-    "liftsTotal": 10,
-    "trailsTotal": 63,
-    "source": "Eldora lift-trail API",
-    "lastCheckedAt": "2026-12-21T00:55:41.752Z"
-   },
-   {
     "date": "2026-12-21",
     "liftsOpenMax": 8,
     "trailsOpenMax": 16,
@@ -547,6 +538,15 @@
     "trailsTotal": 63,
     "source": "Eldora lift-trail API",
     "lastCheckedAt": "2026-12-27T00:50:17.123Z"
+   },
+   {
+    "date": "2026-12-27",
+    "liftsOpenMax": 8,
+    "trailsOpenMax": 19,
+    "liftsTotal": 10,
+    "trailsTotal": 63,
+    "source": "Eldora lift-trail API",
+    "lastCheckedAt": "2026-12-27T13:06:14.029Z"
    }
   ],
   "steamboat": [
@@ -579,15 +579,6 @@
    }
   ],
   "monarch-mountain": [
-   {
-    "date": "2026-12-20",
-    "liftsOpenMax": 9,
-    "trailsOpenMax": 62,
-    "liftsTotal": 9,
-    "trailsTotal": 80,
-    "source": "skimonarch.com",
-    "lastCheckedAt": "2026-12-21T00:55:41.752Z"
-   },
    {
     "date": "2026-12-21",
     "liftsOpenMax": 9,
@@ -641,9 +632,18 @@
     "trailsTotal": 80,
     "source": "skimonarch.com",
     "lastCheckedAt": "2026-12-27T00:50:17.123Z"
+   },
+   {
+    "date": "2026-12-27",
+    "liftsOpenMax": 9,
+    "trailsOpenMax": 66,
+    "liftsTotal": 9,
+    "trailsTotal": 80,
+    "source": "skimonarch.com",
+    "lastCheckedAt": "2026-12-27T13:06:14.029Z"
    }
   ]
  },
- "updatedAt": "2026-12-27T00:50:17.123Z",
+ "updatedAt": "2026-12-27T13:06:14.029Z",
  "about": "Most lifts/runs open at any check during each Mountain-time day, from summitview.app/api/lifts (checked about every 10 minutes, 6am-6pm)."
 }
